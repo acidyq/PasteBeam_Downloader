@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#184d0f"/>
+      <stop offset="70%" stop-color="#071c08"/>
+      <stop offset="100%" stop-color="#050605"/>
+    </radialGradient>
+    <linearGradient id="arrowGradient" x1="50%" x2="50%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#56ff3a"/>
+      <stop offset="100%" stop-color="#39ff14"/>
+    </linearGradient>
+    <filter id="neonGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#glow)"/>
+  <g filter="url(#neonGlow)" fill="url(#arrowGradient)">
+    <path d="M64 20c3.3 0 6 2.7 6 6v42.5l12.1-12.1c2.3-2.3 6.1-2.3 8.5 0s2.3 6.1 0 8.5l-23 23a6 6 0 0 1-8.5 0l-23-23c-2.3-2.3-2.3-6.1 0-8.5s6.1-2.3 8.5 0L58 68.5V26c0-3.3 2.7-6 6-6z"/>
+    <rect x="36" y="84" width="56" height="24" rx="8"/>
+    <circle cx="84" cy="96" r="4" fill="#1a1a1a" opacity="0.5"/>
+  </g>
+</svg>

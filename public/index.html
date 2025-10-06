@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PasteBeam Downloader - Video Download Tool</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <span class="header-eyebrow">Neon capture suite</span>
+            <h1><i class="fas fa-download"></i> PasteBeam Downloader</h1>
+            <p class="subtitle">Drop any public link and render ultra-fast downloads across <strong>YouTube</strong>, <strong>TikTok</strong>, <strong>Instagram</strong>, and more.</p>
+        </header>
+
+        <main class="main-content">
+            <div class="input-section">
+                <div class="url-input-container">
+                    <input 
+                        type="url" 
+                        id="videoUrl" 
+                        placeholder="Paste your video URL here (YouTube, TikTok, Instagram, etc.)"
+                        class="url-input"
+                    >
+                    <button id="downloadBtn" class="download-btn">
+                        <i class="fas fa-search"></i> Get Download Links
+                    </button>
+                </div>
+                
+                <div class="supported-platforms">
+                    <p>Supported platforms:</p>
+                    <div class="platform-icons">
+                        <span class="platform"><i class="fab fa-youtube"></i> YouTube</span>
+                        <span class="platform"><i class="fab fa-tiktok"></i> TikTok</span>
+                        <span class="platform"><i class="fab fa-instagram"></i> Instagram</span>
+                        <span class="platform"><i class="fab fa-facebook"></i> Facebook</span>
+                        <span class="platform"><i class="fab fa-vimeo"></i> Vimeo</span>
+                        <span class="platform"><i class="fab fa-twitter"></i> Twitter/X</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p>Processing your video...</p>
+            </div>
+
+            <div id="error" class="error hidden">
+                <i class="fas fa-exclamation-triangle"></i>
+                <p id="errorMessage"></p>
+            </div>
+
+
+            <div id="results" class="results hidden">
+                <div class="video-info">
+                    <div class="video-thumbnail">
+                        <img id="thumbnail" src="" alt="Video thumbnail">
+                    </div>
+                    <div class="video-details">
+                        <h3 id="videoTitle"></h3>
+                        <p class="video-meta">
+                            <span id="uploader"></span> • 
+                            <span id="duration"></span> • 
+                            <span id="viewCount"></span> views
+                        </p>
+                    </div>
+                </div>
+
+                <div class="download-sections">
+                    <div class="video-downloads">
+                        <h4><i class="fas fa-video"></i> Download Options (Video + Audio)</h4>
+                        <div id="videoFormats" class="format-list"></div>
+                    </div>
+                    <div class="audio-downloads hidden" id="audioDownloads">
+                        <h4><i class="fas fa-music"></i> Download Options (Audio Only)</h4>
+                        <p class="audio-note">Convert YouTube audio to MP3, WAV, FLAC, or M4A on demand</p>
+                        <div id="audioFormats" class="format-list"></div>
+                    </div>
+                </div>
+
+                <div class="transcript-section hidden" id="transcriptSection">
+                    <div class="transcript-header">
+                        <h4><i class="fas fa-closed-captioning"></i> Transcript</h4>
+                        <button id="fetchTranscriptBtn" class="transcript-btn">
+                            <i class="fas fa-file-alt"></i> Fetch Transcript
+                        </button>
+                    </div>
+                    <p id="transcriptStatus" class="transcript-status hidden"></p>
+                    <div id="transcriptContent" class="transcript-content hidden"></div>
+                    <a id="transcriptDownloadLink" class="download-link secondary hidden" target="_blank" rel="noopener noreferrer">
+                        <i class="fas fa-download"></i> Download Transcript (TXT)
+                    </a>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <div class="disclaimer">
+                <p><strong>Legal Notice:</strong> Please respect copyright laws and only download content you have permission to use. This tool is for personal use only.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
