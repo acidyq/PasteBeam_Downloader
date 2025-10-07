@@ -9,7 +9,7 @@ const YTDlpWrap = require('yt-dlp-wrap').default;
 const urlRegex = require('url-regex');
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 4002;
 
 // Initialize yt-dlp wrapper with correct binary path
 const ytDlpWrap = new YTDlpWrap('/Users/acydyca/Library/Python/3.9/bin/yt-dlp');
